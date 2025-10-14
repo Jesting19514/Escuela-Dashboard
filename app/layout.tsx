@@ -2,8 +2,8 @@ import "../styles/globals.css";
 import { ReactNode } from "react";
 
 export const metadata = {
-  title: "Login App",
-  description: "Login profesional con Next.js y Tailwind",
+  title: "Sistema de Geolocalizacion",
+  description: "",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
