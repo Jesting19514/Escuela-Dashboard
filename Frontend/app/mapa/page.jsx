@@ -22,6 +22,11 @@ import {
 import MapClient from "./MapClient.jsx";
 import { useMap } from "react-leaflet";
 import Image from "next/image";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import MapFilters from "../../components/mapa/MapFilters";
+import SchoolsList from "../../components/mapa/SchoolsList";
+import FadeIn from "../../components/animations/FadeIn";
 
 
 
@@ -177,7 +182,7 @@ export default function Page() {
   };
 
   return (
-    <main className="flex flex-col h-screen bg-gray-50">
+    <div className="flex flex-col min-h-screen bg-gray-50">
       <style jsx global>{`
         @keyframes slideDown {
           from {
@@ -216,235 +221,49 @@ export default function Page() {
       `}</style>
 
       {/* 🔹 HEADER */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
-        <div className="max-w-full px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-lg bg-gray-100 flex items-center justify-center">
-              <Image
-                src="/LogoNormal.png" 
-                alt="Logo del sistema"
-                width={24}
-                height={24}
-                className="rounded-sm"
-                priority
-              />
-            </div>
-            <div>
-              <h1 className="font-semibold text-lg text-gray-900">
-                Sistema de Geolocalización
-              </h1>
-              <p className="text-xs text-gray-500">Benemérita Escuela Normal Manuel Ávila Camacho</p>
-            </div>
-          </div>
-
-          <div className="flex space-x-1">
-            {["Inicio", "Estadísticas", "Reportes", "Alumnos"].map((b, i) => (
-              <button
-                key={b}
-                className="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors duration-200"
-              >
-                {b}
-              </button>
-            ))}
-          </div>
-
-          <div className="bg-gray-100 p-2 rounded-lg cursor-pointer hover:bg-gray-200 transition-colors duration-200">
-            <User className="w-4 h-4 text-gray-600" />
-          </div>
-        </div>
-      </header>
+      <Header title="Sistema de Geolocalización" />
 
       {/* 🔹 FILTROS */}
-      <section className="bg-white border-b border-gray-200">
-        <div className="px-6 py-3">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-gray-500" />
-              <h2 className="font-medium text-gray-700">Filtros</h2>
-              {activeFiltersCount > 0 && (
-                <span className="px-2 py-0.5 bg-gray-800 text-white text-xs font-medium rounded-full">
-                  {activeFiltersCount}
-                </span>
-              )}
-            </div>
-            <div className="flex items-center gap-2">
-              {activeFiltersCount > 0 && (
-                <button
-                  onClick={clearFilters}
-                  className="px-3 py-1.5 text-xs font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors duration-200 flex items-center gap-1"
-                >
-                  <X className="w-3 h-3" />
-                  Limpiar
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-              <div className="relative flex-1 min-w-[200px]">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                <input
-                  type="text"
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                  placeholder="Buscar escuela..."
-                  className="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 bg-white"
-                />
-              </div>
-
-              <select
-                value={estado}
-                onChange={(e) => setEstado(e.target.value)}
-                className="px-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 bg-white cursor-pointer"
-              >
-                <option value="">Estado</option>
-                {estados.map((e) => (
-                  <option key={e} value={e}>
-                    {e}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={municipio}
-                onChange={(e) => setMunicipio(e.target.value)}
-                disabled={!estado}
-                className="px-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 bg-white disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed cursor-pointer"
-              >
-                <option value="">{estado ? "Municipio" : "Selecciona un estado"}</option>
-                {municipios.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={nivel}
-                onChange={(e) => setNivel(e.target.value)}
-                className="px-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 bg-white cursor-pointer"
-              >
-                <option value="">Nivel</option>
-                {Object.entries(NIVELES).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={modalidad}
-                onChange={(e) => setModalidad(e.target.value)}
-                className="px-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 bg-white cursor-pointer"
-              >
-                <option value="">Modalidad</option>
-                {Object.entries(MODALIDADES).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </div>
-        </div>
-      </section>
+      <MapFilters
+        q={q}
+        setQ={setQ}
+        estado={estado}
+        setEstado={setEstado}
+        municipio={municipio}
+        setMunicipio={setMunicipio}
+        nivel={nivel}
+        setNivel={setNivel}
+        modalidad={modalidad}
+        setModalidad={setModalidad}
+        clearFilters={clearFilters}
+        activeFiltersCount={activeFiltersCount}
+        estados={estados}
+        municipios={municipios}
+      />
 
       {/* 🔹 CONTENIDO PRINCIPAL */}
-      <section className="flex flex-1 overflow-hidden">
+      <main className="flex h-[calc(100vh-200px)] overflow-hidden">
         {/* 📋 PANEL IZQUIERDO (scroll propio) */}
         <div className="w-1/3 border-r border-gray-200 bg-white flex flex-col">
-          <div className="bg-gray-50 px-4 py-3 border-b border-gray-200">
-            <div className="flex items-center justify-between">
-              <h3 className="font-medium text-sm text-gray-700">Resultados</h3>
-              <span className="px-2 py-1 bg-gray-200 rounded-md text-xs font-medium text-gray-600">
-                {data?.total?.toLocaleString() ?? 0} escuelas
-              </span>
+          <FadeIn delay={0} duration={600}>
+            <div className="bg-gradient-to-r from-gray-50 to-green-50 px-6 py-4 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h3 className="font-semibold text-lg text-gray-800">Escuelas Encontradas</h3>
+                <span className="px-3 py-1 bg-green-100 text-green-800 rounded-lg text-sm font-semibold">
+                  {data?.total?.toLocaleString() ?? 0} escuelas
+                </span>
+              </div>
             </div>
-          </div>
+          </FadeIn>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-3">
-            {isLoading ? (
-              <div className="space-y-3">
-                {[...Array(5)].map((_, i) => (
-                  <div key={i} className="border rounded-xl p-4 space-y-2 skeleton animate-pulse">
-                    <div className="h-4 bg-gray-300 rounded w-3/4"></div>
-                    <div className="h-3 bg-gray-300 rounded w-1/2"></div>
-                    <div className="h-3 bg-gray-300 rounded w-2/3"></div>
-                  </div>
-                ))}
-              </div>
-            ) : results.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-16 text-gray-400">
-                <School className="w-12 h-12 mb-3 opacity-30" />
-                <p className="text-sm font-medium">No se encontraron escuelas</p>
-                <p className="text-xs mt-1">Intenta ajustar los filtros de búsqueda</p>
-              </div>
-            ) : (
-              results.map((e, i) => {
-                const direccion = [e.P4A, e.P4B, e.P4C, e.P4E, e.P4F, e.P4G]
-                  .filter(Boolean)
-                  .join(" ");
-                const referencias = [e.P4H, e.P4I, e.P4J, e.P4K]
-                  .filter(Boolean)
-                  .join(", ");
-
-                return (
-                  <div
-                    key={e._id}
-                    onClick={() => setSelected(e)}
-                    className={`group border rounded-lg p-3 cursor-pointer transition-all duration-200 hover:shadow-md ${
-                      selected?._id === e._id
-                        ? "border-gray-400 bg-gray-50 shadow-sm"
-                        : "border-gray-200 bg-white hover:border-gray-300"
-                    }`}
-                  >
-                    <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-medium text-sm text-gray-900 flex items-center gap-2 flex-1">
-                        <div className={`p-1 rounded-md transition-colors duration-200 ${
-                          selected?._id === e._id 
-                            ? "bg-gray-800" 
-                            : "bg-gray-100 group-hover:bg-gray-200"
-                        }`}>
-                          <School className={`w-3 h-3 ${
-                            selected?._id === e._id ? "text-white" : "text-gray-600"
-                          }`} />
-                        </div>
-                        <span className="line-clamp-2">{e.NOMBRECT}</span>
-                      </h3>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <p className="flex items-center gap-2 text-xs text-gray-600">
-                        <MapPin className="w-3 h-3 text-gray-400 flex-shrink-0" />
-                        <span className="truncate">{e.NOM_LOC}, {e.NOM_MUN}, {e.NOM_ENT}</span>
-                      </p>
-                      
-                      <div className="flex flex-wrap gap-1 pt-1">
-                        <span className="px-2 py-0.5 bg-gray-100 text-gray-700 text-xs font-medium rounded">
-                          {NIVELES[e.NIVEL] ?? "—"}
-                        </span>
-                        <span className="px-2 py-0.5 bg-gray-100 text-gray-700 text-xs font-medium rounded">
-                          {MODALIDADES[e.MODALIDAD] ?? "—"}
-                        </span>
-                      </div>
-
-                      {direccion && (
-                        <p className="flex items-start gap-2 text-xs text-gray-500 pt-1">
-                          <Home className="w-3 h-3 text-gray-400 flex-shrink-0 mt-0.5" />
-                          <span className="line-clamp-2">{direccion}</span>
-                        </p>
-                      )}
-                      
-                      {referencias && (
-                        <p className="flex items-start gap-2 text-xs text-gray-500">
-                          <Navigation className="w-3 h-3 flex-shrink-0 mt-0.5" />
-                          <span className="line-clamp-1">Entre: {referencias}</span>
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                );
-              })
-            )}
+          <div className="flex-1 overflow-y-auto p-6" style={{ maxHeight: 'calc(100vh - 300px)' }}>
+            <SchoolsList
+              results={results}
+              isLoading={isLoading}
+              selected={selected}
+              setSelected={setSelected}
+              data={data}
+            />
           </div>
 
           {/* 🔢 PAGINACIÓN */}
@@ -510,7 +329,7 @@ export default function Page() {
         </div>
 
         {/* 🗺️ MAPA */}
-        <div className="w-2/3 h-full relative">
+        <div className="w-2/3 h-full relative" style={{ height: 'calc(100vh - 200px)' }}>
           {selected && (
             <div className="absolute top-4 left-4 z-[1000] bg-white rounded-lg shadow-lg border border-gray-200 p-4 max-w-sm">
               <div className="flex items-start justify-between mb-3">
@@ -552,6 +371,7 @@ export default function Page() {
             zoom={selected ? 14 : 6}
             scrollWheelZoom={true}
             className="w-full h-full rounded-tl-2xl"
+            style={{ height: 'calc(100vh - 200px)' }}
           >
             <ForceResize />
             <TileLayer
@@ -598,7 +418,10 @@ export default function Page() {
 
           </MapContainer>
         </div>
-      </section>
-    </main>
+      </main>
+
+      {/* 🔹 FOOTER */}
+      <Footer />
+    </div>
   );
 }

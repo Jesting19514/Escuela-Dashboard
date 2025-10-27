@@ -8,6 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.3",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.545.0",
     "mongodb": "^6.20.0",
@@ -16,6 +18,8 @@
     "react-dom": "19.1.0",
     "react-icons": "^5.5.0",
     "react-leaflet": "^5.0.0",
+    "react-to-print": "^3.2.0",
+    "recharts": "^3.3.0",
     "swr": "^2.3.6"
   },
   "devDependencies": {

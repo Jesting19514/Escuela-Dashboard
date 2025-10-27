@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { User, Home, Map, BarChart2, Users } from "lucide-react";
 
-export default function Header() {
+export default function Header({ title = "Sistema de Gestión", subtitle = "Benemérita Escuela Normal Manuel Ávila Camacho" }) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -32,10 +32,8 @@ export default function Header() {
             />
           </div>
           <div>
-            <h1 className="font-semibold text-lg text-gray-900">Gestión de Alumnos</h1>
-            <p className="text-xs text-gray-500">
-              Benemérita Escuela Normal Manuel Ávila Camacho
-            </p>
+            <h1 className="font-semibold text-lg text-gray-900">{title}</h1>
+            <p className="text-xs text-gray-500">{subtitle}</p>
           </div>
         </div>
 
