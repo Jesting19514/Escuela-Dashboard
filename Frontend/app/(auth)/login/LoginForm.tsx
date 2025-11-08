@@ -21,20 +21,18 @@ export default function LoginForm() {
       const res = await fetch(`${API}/api/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-    
+        credentials: "include",              // 👈 recibe/enviar cookie httpOnly
         body: JSON.stringify({ email, password }),
       });
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data?.error || "Error al iniciar sesión");
+        // tu backend manda message como array, toma el 1º si existe
+        throw new Error(data?.message?.[0] || data?.message || "Error al iniciar sesión");
       }
 
-      // Guarda token en localStorage
-      localStorage.setItem("token", data.token);
-
-      // Redirige a la página principal
-      router.push("/");
+      // No guardes token: ya viene en cookie
+      router.replace("/");                   // 👈 evita regresar al login
     } catch (err: any) {
       setErrorMsg(err.message || "Error desconocido");
     } finally {
