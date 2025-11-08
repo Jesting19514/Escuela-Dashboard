@@ -10,7 +10,7 @@ export default function Header({ title = "Sistema de Gestión", subtitle = "Bene
 
   // Define los botones de navegación
   const menu = [
-    { name: "Inicio", path: "/", icon: <Home className="w-4 h-4 mr-1" /> },
+    { name: "Inicio", path: "/home", icon: <Home className="w-4 h-4 mr-1" /> },
     { name: "Mapa", path: "/mapa", icon: <Map className="w-4 h-4 mr-1" /> },
     { name: "Reportes", path: "/reportes", icon: <BarChart2 className="w-4 h-4 mr-1" /> },
     { name: "Alumnos", path: "/alumnos", icon: <Users className="w-4 h-4 mr-1" /> },
