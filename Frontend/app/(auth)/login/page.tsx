@@ -16,7 +16,7 @@ export default function LoginPage() {
     const checkAuth = async () => {
       try {
         const res = await fetch(`${API}/api/profile`, {
-          credentials: "include", // 👈 manda la cookie al backend
+          credentials: "include", // manda la cookie al backend
         });
 
         if (res.ok) {

@@ -1,11 +1,11 @@
 "use client";
 
 import useSWR from "swr";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import HeroSection from "../components/home/HeroSection";
-import StatsSection from "../components/home/StatsSection";
-import AboutSection from "../components/home/AboutSection";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import HeroSection from "../../components/home/HeroSection";
+import StatsSection from "../../components/home/StatsSection";
+import AboutSection from "../../components/home/AboutSection";
 
 const fetcher = (url) => fetch(url).then((r) => r.json());
 
