@@ -6,6 +6,7 @@ import escuelasRoutes from "./routes/escuelas.routes.js";
 import filtrosRoutes from "./routes/filtros.routes.js";
 import alumnosRoutes from "./routes/alumnos.routes.js";
 import estadisticasRoutes from "./routes/estadisticas.routes.js";
+import authRoutes from './routes/user.routes.js';
 
 dotenv.config(); // <── Esto DEBE estar antes de connectDB()
 
@@ -18,6 +19,10 @@ app.use("/api/escuelas", escuelasRoutes);
 app.use("/api/filtros", filtrosRoutes);
 app.use("/api/alumnos", alumnosRoutes);
 app.use("/api/estadisticas", estadisticasRoutes);
+
+
+//Rutas Login
+app.use('/api/', authRoutes);
 
 // Ruta de prueba
 app.get("/", (req, res) => {
