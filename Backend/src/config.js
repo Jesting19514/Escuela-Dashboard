@@ -1,0 +1,1 @@
+export const TOKEN_SECRET = 'normal.2025#';

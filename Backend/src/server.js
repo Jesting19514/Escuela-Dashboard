@@ -1,38 +1,53 @@
 import express from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import { connectDB } from "./libs/mongo.js";
+
 import escuelasRoutes from "./routes/escuelas.routes.js";
 import filtrosRoutes from "./routes/filtros.routes.js";
 import alumnosRoutes from "./routes/alumnos.routes.js";
 import estadisticasRoutes from "./routes/estadisticas.routes.js";
+import authRoutes from "./routes/user.routes.js";
 
-dotenv.config(); // <── Esto DEBE estar antes de connectDB()
+dotenv.config(); // antes de connectDB()
 
 const app = express();
-app.use(cors());
+
+// 👉 CORS con credenciales para el front en :3000
+app.use(cors({
+  origin: "http://localhost:3000",
+  credentials: true,
+}));
+
+app.use(cookieParser());      // 👉 para leer req.cookies.token
 app.use(express.json());
 
-// Configurar rutas
+// Rutas API
 app.use("/api/escuelas", escuelasRoutes);
 app.use("/api/filtros", filtrosRoutes);
 app.use("/api/alumnos", alumnosRoutes);
 app.use("/api/estadisticas", estadisticasRoutes);
 
-// Ruta de prueba
+// Rutas de auth (login/register/profile/logout)
+app.use("/api", authRoutes);
+
+// Healthcheck
 app.get("/", (req, res) => {
   res.json({ message: "Backend funcionando correctamente", timestamp: new Date().toISOString() });
 });
 
-// Iniciar servidor después de conectar a la base de datos
+// 404 opcional en JSON
+app.use((req, res) => res.status(404).json({ error: "Not found" }));
+
+// Arranque
 const startServer = async () => {
   try {
     await connectDB();
     const PORT = process.env.PORT || 4000;
     app.listen(PORT, () => {
       console.log(`✅ Servidor escuchando en puerto ${PORT}`);
-      console.log(`🌐 Backend disponible en: http://localhost:${PORT}`);
-      console.log(`📊 Estadísticas disponibles en: http://localhost:${PORT}/api/estadisticas`);
+      console.log(`🌐 Backend: http://localhost:${PORT}`);
     });
   } catch (error) {
     console.error("❌ Error al iniciar el servidor:", error);
