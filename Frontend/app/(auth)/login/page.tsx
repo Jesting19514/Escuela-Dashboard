@@ -20,7 +20,6 @@ export default function LoginPage() {
         });
 
         if (res.ok) {
-          // 👉 Si tiene sesión, manda a /home (no a "/")
           router.replace("/home");
           return;
         }
