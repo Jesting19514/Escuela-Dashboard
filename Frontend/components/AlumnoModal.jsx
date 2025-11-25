@@ -6,7 +6,7 @@ import useSWR from "swr";
 const STATUS_OPTIONS = ["Realizando", "Terminado", "Cancelado"];
 const CARRERA_OPTIONS = [
   "Educación Primaria",
-  "Educación Preescolar", 
+  "Educación Preescolar",
   "Educación Especial",
   "Educación Física"
 ];
@@ -46,11 +46,11 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
 
   // Queries para obtener listados
   const { data: estados = [] } = useSWR("/api/estados-alumnos", fetcher);
-  
+
   const municipiosQuery = escuelaEstado ? `/api/municipios-alumnos?estado=${encodeURIComponent(escuelaEstado)}` : null;
   const { data: municipios = [] } = useSWR(municipiosQuery, fetcher);
-  
-  const ciudadesQuery = escuelaEstado && escuelaMunicipio 
+
+  const ciudadesQuery = escuelaEstado && escuelaMunicipio
     ? `/api/ciudades-alumnos?estado=${encodeURIComponent(escuelaEstado)}&municipio=${encodeURIComponent(escuelaMunicipio)}`
     : null;
   const { data: ciudades = [] } = useSWR(ciudadesQuery, fetcher);
@@ -120,20 +120,20 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validateForm()) {
       return;
     }
 
     setIsLoading(true);
-    
+
     try {
-      const url = editingAlumno 
+      const url = editingAlumno
         ? `/api/alumnos/${editingAlumno._id}`
         : "/api/alumnos";
-      
+
       const method = editingAlumno ? "PUT" : "POST";
-      
+
       const response = await fetch(url, {
         method,
         headers: {
@@ -196,7 +196,7 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
       ...prev,
       [name]: value
     }));
-    
+
     // Limpiar error del campo cuando el usuario empiece a escribir
     if (errors[name]) {
       setErrors(prev => ({
@@ -255,9 +255,8 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
                     name="matricula"
                     value={formData.matricula}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${
-                      errors.matricula ? "border-red-300 bg-red-50" : "border-gray-300"
-                    }`}
+                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${errors.matricula ? "border-red-300 bg-red-50" : "border-gray-300"
+                      }`}
                     placeholder="Ej: 2024001"
                   />
                   <User className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -280,9 +279,8 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
                     name="nombre"
                     value={formData.nombre}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${
-                      errors.nombre ? "border-red-300 bg-red-50" : "border-gray-300"
-                    }`}
+                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${errors.nombre ? "border-red-300 bg-red-50" : "border-gray-300"
+                      }`}
                     placeholder="Ej: María González Pérez"
                   />
                   <User className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -312,9 +310,8 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
                     name="carrera"
                     value={formData.carrera}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${
-                      errors.carrera ? "border-red-300 bg-red-50" : "border-gray-300"
-                    }`}
+                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${errors.carrera ? "border-red-300 bg-red-50" : "border-gray-300"
+                      }`}
                   >
                     <option value="">Seleccionar carrera</option>
                     {CARRERA_OPTIONS.map((carrera) => (
@@ -334,10 +331,10 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
             </div>
           </div>
 
-          {/* Sección de Servicio Social */}
+          {/* Sección de Práctica Profesional */}
           <div className="mb-8">
             <div className="mb-4">
-              <h3 className="text-lg font-medium text-gray-900 border-b border-gray-200 pb-2">Servicio Social</h3>
+              <h3 className="text-lg font-medium text-gray-900 border-b border-gray-200 pb-2">Práctica Profesional</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Escuela de Servicio */}
@@ -352,9 +349,8 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
                     value={formData.escuelaServicio}
                     onChange={handleChange}
                     onClick={() => setShowEscuelaSelector(true)}
-                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 cursor-pointer ${
-                      errors.escuelaServicio ? "border-red-300 bg-red-50" : "border-gray-300"
-                    }`}
+                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 cursor-pointer ${errors.escuelaServicio ? "border-red-300 bg-red-50" : "border-gray-300"
+                      }`}
                     placeholder="Click para seleccionar escuela"
                     readOnly
                   />
@@ -407,9 +403,8 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
                     name="fechaInicio"
                     value={formData.fechaInicio}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${
-                      errors.fechaInicio ? "border-red-300 bg-red-50" : "border-gray-300"
-                    }`}
+                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${errors.fechaInicio ? "border-red-300 bg-red-50" : "border-gray-300"
+                      }`}
                   />
                   <Calendar className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                 </div>
@@ -432,9 +427,8 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
                     name="fechaFin"
                     value={formData.fechaFin}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${
-                      errors.fechaFin ? "border-red-300 bg-red-50" : "border-gray-300"
-                    } ${formData.status === "Realizando" ? "bg-gray-100 cursor-not-allowed" : ""}`}
+                    className={`w-full px-4 py-3 border rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 ${errors.fechaFin ? "border-red-300 bg-red-50" : "border-gray-300"
+                      } ${formData.status === "Realizando" ? "bg-gray-100 cursor-not-allowed" : ""}`}
                     disabled={formData.status === "Realizando"}
                   />
                   <Calendar className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
@@ -460,7 +454,7 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
                 onChange={handleChange}
                 rows={4}
                 className="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-1 focus:ring-gray-400 focus:border-gray-400 transition-colors duration-200 resize-none"
-                placeholder="Observaciones adicionales sobre el alumno o su servicio social..."
+                placeholder="Observaciones adicionales sobre el alumno o su Práctica Profesional..."
               />
               <FileText className="absolute right-3 top-3 w-4 h-4 text-gray-400 pointer-events-none" />
             </div>
