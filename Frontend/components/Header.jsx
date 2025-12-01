@@ -2,19 +2,47 @@
 
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
+import { useState, useRef, useEffect } from "react";
 import { User, Home, Map, BarChart2, Users } from "lucide-react";
 
-export default function Header({ title = "Sistema de Gestión", subtitle = "Benemérita Escuela Normal Manuel Ávila Camacho" }) {
+//Constante para leer el url del backend para funciones 
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+
+export default function Header({
+  title = "Sistema de Gestión",
+  subtitle = "Benemérita Escuela Normal Manuel Ávila Camacho",
+}) {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Define los botones de navegación
+  const [openMenu, setOpenMenu] = useState(false);
+  const menuRef = useRef(null);
+
   const menu = [
     { name: "Inicio", path: "/home", icon: <Home className="w-4 h-4 mr-1" /> },
     { name: "Mapa", path: "/mapa", icon: <Map className="w-4 h-4 mr-1" /> },
-    { name: "Reportes", path: "/reportes", icon: <BarChart2 className="w-4 h-4 mr-1" /> },
-    { name: "Alumnos", path: "/alumnos", icon: <Users className="w-4 h-4 mr-1" /> },
+    {
+      name: "Reportes",
+      path: "/reportes",
+      icon: <BarChart2 className="w-4 h-4 mr-1" />,
+    },
+    {
+      name: "Alumnos",
+      path: "/alumnos",
+      icon: <Users className="w-4 h-4 mr-1" />,
+    },
   ];
+
+  // Se cierra el recuadro cuando se da click afuera 
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setOpenMenu(false);
+      }
+    };
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, []);
 
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
@@ -59,8 +87,40 @@ export default function Header({ title = "Sistema de Gestión", subtitle = "Bene
         </nav>
 
         {/* 🔹 Usuario */}
-        <div className="bg-gray-100 p-2 rounded-lg cursor-pointer hover:bg-gray-200 transition-colors duration-200">
-          <User className="w-4 h-4 text-gray-600" />
+        <div className="relative" ref={menuRef}>
+          <button
+            onClick={() => setOpenMenu(!openMenu)}
+            className="bg-gray-100 p-2 rounded-lg cursor-pointer hover:bg-gray-200 transition-colors duration-200"
+          >
+            <User className="w-4 h-4 text-gray-600" />
+          </button>
+
+          {/* Menu para perfil */}
+          {openMenu && (
+            <div className="absolute right-0 mt-2 w-40 bg-white border shadow-lg rounded-xl py-2">
+              <button
+                onClick={() => router.push("/perfil")}
+                className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+              >
+                Perfil
+              </button>
+
+              <button
+  onClick={async () => {
+    await fetch(`${API}/api/logout`, {
+      method: "POST",
+      credentials: "include",
+    });
+
+    router.push("/login");
+  }}
+  className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100"
+>
+  Cerrar sesión
+</button>
+
+            </div>
+          )}
         </div>
       </div>
     </header>

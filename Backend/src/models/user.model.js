@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose, { mongo } from 'mongoose';
 
 const userSchema = mongoose.Schema({
     username: {
@@ -14,7 +14,12 @@ const userSchema = mongoose.Schema({
     },
     password: {
         type: String,
-        required: true,
+        required: true
+    },
+    role: {
+        ref: 'Role',
+        type: mongoose.Schema.Types.ObjectId,
+        required: true
     }
 })
 
