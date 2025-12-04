@@ -1,5 +1,6 @@
 "use client";
 
+import ProtectedRoute from "../../components/ProtectedRoute";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Header from "../../components/Header";
@@ -155,6 +156,7 @@ export default function ProfilePage() {
   }
 
   return (
+      <ProtectedRoute>
     <div className="flex flex-col min-h-screen bg-gray-50">
       {/*HEADER */}
       <Header title="Editar Perfil" />
@@ -298,5 +300,6 @@ export default function ProfilePage() {
       {/* FOOTER */}
       <Footer />
     </div>
+    </ProtectedRoute>
   );
 }

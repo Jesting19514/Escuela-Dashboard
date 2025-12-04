@@ -1,5 +1,5 @@
 "use client";
-
+import ProtectedRoute from "../../components/ProtectedRoute";
 import { useState, useMemo, useEffect } from "react";
 import useSWR from "swr";
 import dynamic from "next/dynamic";
@@ -182,6 +182,7 @@ export default function Page() {
   };
 
   return (
+    <ProtectedRoute>
     <div className="flex flex-col min-h-screen bg-gray-50">
       <style jsx global>{`
         @keyframes slideDown {
@@ -423,5 +424,6 @@ export default function Page() {
       {/* 🔹 FOOTER */}
       <Footer />
     </div>
+    </ProtectedRoute>
   );
 }

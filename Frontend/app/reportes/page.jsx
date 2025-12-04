@@ -1,5 +1,5 @@
 "use client";
-
+import ProtectedRoute from "../../components/ProtectedRoute";
 import { useState, useRef } from "react";
 import useSWR from "swr";
 import {
@@ -182,6 +182,7 @@ export default function ReportesPage() {
   );
 
   return (
+    <ProtectedRoute>
     <div className="flex flex-col min-h-screen bg-gray-50">
       <Header title="Generador de Autorizaciones" />
 
@@ -450,6 +451,7 @@ export default function ReportesPage() {
 
       <Footer />
     </div>
+    </ProtectedRoute>
   );
 }
 

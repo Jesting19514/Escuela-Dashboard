@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { UserPlus } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import ProtectedRoute from "../../components/ProtectedRoute";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
@@ -89,6 +90,7 @@ export default function RegisterPage() {
   };
 
   return (
+    <ProtectedRoute requireAdmin>
     <div className="flex flex-col min-h-screen bg-gray-50">
       {/* HEADER */}
       <Header title="Sistema de Gestión" />
@@ -204,7 +206,7 @@ export default function RegisterPage() {
               onClick={() => router.push("/home")}
               className="text-gray-800 font-medium hover:underline"
             >
-              Volver al panel
+              Volver a la pagina principal
             </button>
           </p>
         </div>
@@ -213,5 +215,6 @@ export default function RegisterPage() {
       {/* FOOTER */}
       <Footer />
     </div>
+    </ProtectedRoute>
   );
 }

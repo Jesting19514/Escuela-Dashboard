@@ -1,5 +1,5 @@
 "use client";
-
+import ProtectedRoute from "../../components/ProtectedRoute";
 import useSWR from "swr";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -20,6 +20,7 @@ export default function HomePage() {
   });
 
   return (
+    <ProtectedRoute>
     <div className="flex flex-col min-h-screen bg-gray-50">
       {/* 🔹 HEADER */}
       <Header title="Sistema de Gestión" />
@@ -40,5 +41,6 @@ export default function HomePage() {
       {/* 🔹 FOOTER */}
       <Footer/>
     </div>
+    </ProtectedRoute>
   );
 }
