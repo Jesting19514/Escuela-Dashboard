@@ -3,7 +3,7 @@
 export default function PermisoTemplate({ alumno }) {
   const fechaInicio = new Date(alumno.fechaInicio);
   const fechaFin = alumno.fechaFin ? new Date(alumno.fechaFin) : null;
-  
+
   // Calcular duración en meses
   const calcularDuracion = () => {
     if (!fechaFin) {
@@ -45,14 +45,14 @@ export default function PermisoTemplate({ alumno }) {
           Manuel Ávila Camacho
         </h2>
         <p className="text-sm text-black uppercase tracking-wide">
-          Coordinación de Residencias Profesionales
+          Coordinación de Prácticas Profesionales
         </p>
       </div>
 
       {/* Título del documento */}
       <div className="text-center mb-10">
         <h3 className="text-2xl font-bold text-black uppercase tracking-wide border-b-2 border-black inline-block pb-2 px-4">
-          AUTORIZACIÓN DE RESIDENCIA PROFESIONAL
+          AUTORIZACIÓN DE PRACTICA PROFESIONAL
         </h3>
         <p className="text-xs text-black mt-3">
           Folio: {alumno.matricula}-{new Date().getFullYear()}
@@ -63,8 +63,8 @@ export default function PermisoTemplate({ alumno }) {
       <div className="mb-8">
         <p className="text-black text-justify leading-loose mb-4">
           Por medio del presente documento, la <strong>Escuela Normal Benemérita y Centenaria "Manuel Ávila Camacho"</strong> certifica
-          y autoriza que el(la) estudiante que se menciona a continuación ha sido asignado(a) para realizar su 
-          <strong> Residencia Profesional</strong> en la institución educativa que se indica, bajo los términos y condiciones 
+          y autoriza que el(la) estudiante que se menciona a continuación ha sido asignado(a) para realizar su
+          <strong> PRACTICA PROFESIONAL</strong> en la institución educativa que se indica, bajo los términos y condiciones
           establecidos por esta institución formadora de docentes.
         </p>
       </div>
@@ -95,7 +95,7 @@ export default function PermisoTemplate({ alumno }) {
       {/* Datos de la Residencia */}
       <div className="mb-8">
         <h4 className="font-bold text-base text-black uppercase border-b-2 border-black pb-2 mb-4">
-          II. Datos de la Residencia Profesional
+          II. Datos de la PRACTICA PROFESIONA
         </h4>
         <table className="w-full text-sm">
           <tbody>
@@ -152,8 +152,8 @@ export default function PermisoTemplate({ alumno }) {
       {/* Texto de cierre */}
       <div className="mb-12">
         <p className="text-black text-justify leading-relaxed">
-          Se extiende la presente autorización para los fines que al interesado(a) convengan, haciendo constar 
-          que el(la) estudiante se encuentra debidamente inscrito(a) y autorizado(a) para realizar su residencia 
+          Se extiende la presente autorización para los fines que al interesado(a) convengan, haciendo constar
+          que el(la) estudiante se encuentra debidamente inscrito(a) y autorizado(a) para realizar su residencia
           profesional en la institución mencionada.
         </p>
       </div>
@@ -181,7 +181,7 @@ export default function PermisoTemplate({ alumno }) {
           <div className="text-center">
             <div className="border-t-2 border-black pt-3 mt-24">
               <p className="text-sm font-bold text-black uppercase">
-                Coordinador(a) de Residencias
+                Coordinador(a) de Prácticas
               </p>
               <p className="text-xs text-black mt-1">
                 Escuela Normal Benemérita y Centenaria

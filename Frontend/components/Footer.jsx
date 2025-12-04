@@ -77,7 +77,7 @@ export default function Footer() {
         <div className="border-t border-gray-700 mt-8 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-sm text-gray-400">
-              © 2024 Benemérita Escuela Normal Manuel Ávila Camacho. Todos los derechos reservados.
+              ©  Benemérita Escuela Normal Manuel Ávila Camacho. Todos los derechos reservados.
             </div>
             <div className="text-sm text-gray-400">
               Sistema de Gestión de Alumnos v1.0
