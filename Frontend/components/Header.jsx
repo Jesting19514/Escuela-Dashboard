@@ -3,11 +3,10 @@
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
-import { User, Home, Map, BarChart2, Users } from "lucide-react";
+import { User, Home, Map, BarChart2, Users, UserPlus } from "lucide-react";
 
 //Constante para leer el url del backend para funciones 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-
 
 export default function Header({
   title = "Sistema de Gestión",
@@ -19,7 +18,40 @@ export default function Header({
   const [openMenu, setOpenMenu] = useState(false);
   const menuRef = useRef(null);
 
-  const menu = [
+  const [role, setRole] = useState(null); //Guardamos el rol del usuario
+
+  // Cargar rol del usuario para mostrar barra de admin/user
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/api/profile`, {
+          method: "GET",
+          credentials: "include",
+        });
+
+        if (!res.ok) {
+          // si no hay sesión, simplemente no seteamos rol
+          return;
+        }
+
+        const data = await res.json();
+        setRole(data.role); 
+      } catch (err) {
+        console.error("Error obteniendo perfil en Header:", err);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+  const isAdmin = role
+    ? ["admin"].includes(
+        String(role).trim().toLowerCase()
+      )
+    : false;
+
+  // Menu base
+  const baseMenu = [
     { name: "Inicio", path: "/home", icon: <Home className="w-4 h-4 mr-1" /> },
     { name: "Mapa", path: "/mapa", icon: <Map className="w-4 h-4 mr-1" /> },
     {
@@ -33,6 +65,18 @@ export default function Header({
       icon: <Users className="w-4 h-4 mr-1" />,
     },
   ];
+
+  // Si es admin, agregamos la opción extra de /register
+  const menu = isAdmin
+    ? [
+        ...baseMenu,
+        {
+          name: "Registrar usuario",
+          path: "/register",
+          icon: <UserPlus className="w-4 h-4 mr-1" />,
+        },
+      ]
+    : baseMenu;
 
   // Se cierra el recuadro cuando se da click afuera 
   useEffect(() => {
@@ -107,19 +151,18 @@ export default function Header({
               </button>
 
               <button
-              onClick={async () => {
-                await fetch(`${API_BASE}/api/logout`, {
-                  method: "POST",
-                  credentials: "include", // para borrar la cookie "token"
-                });
+                onClick={async () => {
+                  await fetch(`${API_BASE}/api/logout`, {
+                    method: "POST",
+                    credentials: "include", // para borrar la cookie "token"
+                  });
 
-                router.push("/login");
-              }}
-              className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100"
-            >
-              Cerrar sesión
-            </button>
-
+                  router.push("/login");
+                }}
+                className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100"
+              >
+                Cerrar sesión
+              </button>
             </div>
           )}
         </div>
