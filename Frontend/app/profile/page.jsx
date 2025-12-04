@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { User } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
@@ -25,7 +24,7 @@ export default function ProfilePage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // 🔹 Cargar datos del perfil
+  // Cargar datos del perfil
   useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -158,7 +157,7 @@ export default function ProfilePage() {
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
       {/*HEADER */}
-      <Header title="Sistema de Gestión" />
+      <Header title="Editar Perfil" />
 
       {/* Contenido */}
       <main className="flex-1 flex items-center justify-center px-4 py-8">
