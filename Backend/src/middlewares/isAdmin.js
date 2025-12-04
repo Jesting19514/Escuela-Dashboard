@@ -1,36 +1,37 @@
-import User from '../models/user.models.js';
+import User from '../models/user.model.js';
 import Role from '../models/roles.models.js';
 import dotenv from 'dotenv';
 
-//Configuramos las variables de entorno
-dotenv.config()
+dotenv.config();
 
-//Obtenemos el rol del usuario para el registro de usuarios
 const roleAdmin = process.env.SETUP_ROLE_ADMIN;
 
-export const isAdmin = async (req,res,next)=>{
-    try {
-        const userFound = await User.findById(req.user.id)
+export const isAdmin = async (req, res, next) => {
+  try {
+    const userFound = await User.findById(req.user.id);
 
-        if(!userFound) // No se encontro el id en la base de datos
-            return res.status(400)
-            .json({message: ["No autorizado, usuario no encontrado"]})
-        
-        //Obtenemos el rol para el usuario que inicio sesion
-        //Comprobamos que sea administrador
-        const role = await Role.findById(userFound.role);
-        if(!role) // No se encuentra el rol del usuario
-            return res.status(401) //Retornamos error en el login
-            .json({message:["No autorizado, el rol para el usuario no esta definido"]})
+    if (!userFound)
+      return res.status(400).json({
+        message: ["No autorizado, usuario no encontrado"],
+      });
 
-        if(role.role !=roleAdmin){
-            return res.status(401) //Retornamos error en el login
-            .json({message:["El usuario no esta autorizado para esta operacion"]})
-        }
-    
-        next();
-        } catch (error) {
-        return res.status(401)
-        .json({message:["No autorizado"]})
+    const role = await Role.findById(userFound.role);
+
+    if (!role)
+      return res.status(401).json({
+        message: ["No autorizado, el rol para el usuario no está definido"],
+      });
+
+    if (role.role !== roleAdmin) {
+      return res.status(401).json({
+        message: ["El usuario no está autorizado para esta operación"],
+      });
     }
-}//fin de isadmin
+
+    next();
+  } catch (error) {
+    return res.status(401).json({
+      message: ["No autorizado"],
+    });
+  }
+};

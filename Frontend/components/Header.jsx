@@ -6,7 +6,8 @@ import { useState, useRef, useEffect } from "react";
 import { User, Home, Map, BarChart2, Users } from "lucide-react";
 
 //Constante para leer el url del backend para funciones 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+
 
 export default function Header({
   title = "Sistema de Gestión",
@@ -99,25 +100,25 @@ export default function Header({
           {openMenu && (
             <div className="absolute right-0 mt-2 w-40 bg-white border shadow-lg rounded-xl py-2">
               <button
-                onClick={() => router.push("/perfil")}
+                onClick={() => router.push("/profile")}
                 className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
               >
                 Perfil
               </button>
 
               <button
-  onClick={async () => {
-    await fetch(`${API}/api/logout`, {
-      method: "POST",
-      credentials: "include",
-    });
+              onClick={async () => {
+                await fetch(`${API_BASE}/api/logout`, {
+                  method: "POST",
+                  credentials: "include", // para borrar la cookie "token"
+                });
 
-    router.push("/login");
-  }}
-  className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100"
->
-  Cerrar sesión
-</button>
+                router.push("/login");
+              }}
+              className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100"
+            >
+              Cerrar sesión
+            </button>
 
             </div>
           )}

@@ -159,3 +159,75 @@ export const profile = async (req, res) => {
         role: role.role
     });
 } // Fin del Profile
+
+// Función para actualizar el perfil del usuario
+export const updateProfile = async (req, res) => {
+    try {
+        const userFound = await User.findById(req.user.id);
+
+        if (!userFound)
+            return res.status(404).json({ message: ["Usuario no encontrado"] });
+
+        const { username, email, currentPassword, newPassword } = req.body;
+
+        // 🔹 Si cambia el email, verificar que no exista ya en la BD
+        if (email && email !== userFound.email) {
+            const emailExists = await User.findOne({ email });
+            if (emailExists) {
+                return res.status(400).json({
+                    message: ["El email ya está registrado"]
+                });
+            }
+        }
+
+        // 🔹 Si quiere cambiar contraseña
+        if (newPassword) {
+            if (!currentPassword) {
+                return res.status(400).json({
+                    message: ["Debes enviar la contraseña actual para cambiarla"]
+                });
+            }
+
+            const isMatch = await bcryptjs.compare(
+                currentPassword,
+                userFound.password
+            );
+
+            if (!isMatch) {
+                return res.status(400).json({
+                    message: ["La contraseña actual no es correcta"]
+                });
+            }
+
+            const passwordHash = await bcryptjs.hash(newPassword, 10);
+            userFound.password = passwordHash;
+        }
+
+        // 🔹 Actualizar username / email si vienen
+        if (username) userFound.username = username;
+        if (email) userFound.email = email;
+
+        await userFound.save();
+
+        // Volvemos a obtener el rol para regresarlo como texto (no ObjectId)
+        const role = await Role.findById(userFound.role);
+        if (!role) {
+            return res.status(400).json({
+                message: ["El rol para el usuario no está definido"]
+            });
+        }
+
+        return res.json({
+            id: userFound._id,
+            username: userFound.username,
+            email: userFound.email,
+            role: role.role
+        });
+    } catch (error) {
+        console.log(error);
+        console.log("Error al actualizar perfil");
+        return res
+            .status(500)
+            .json({ message: ["Error al actualizar el perfil del usuario"] });
+    }
+};
