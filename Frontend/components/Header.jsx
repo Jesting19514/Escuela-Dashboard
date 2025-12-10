@@ -75,6 +75,11 @@ export default function Header({
           path: "/register",
           icon: <UserPlus className="w-4 h-4 mr-1" />,
         },
+        {
+          name: "Escuelas",
+          path: "/admin/escuelas",
+          icon: <Map className="w-4 h-4 mr-1" />,
+        },
       ]
     : baseMenu;
 
@@ -107,6 +112,15 @@ export default function Header({
           <div>
             <h1 className="font-semibold text-lg text-gray-900">{title}</h1>
             <p className="text-xs text-gray-500">{subtitle}</p>
+            {role && (
+              <span
+                className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold rounded-md mt-1 ${
+                  isAdmin ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"
+                }`}
+              >
+                {isAdmin ? "Admin" : "Usuario"}
+              </span>
+            )}
           </div>
         </div>
 

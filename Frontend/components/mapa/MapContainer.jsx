@@ -5,7 +5,6 @@ import { useMap } from "react-leaflet";
 import { Building2, Globe, X } from "lucide-react";
 import FadeIn from "../animations/FadeIn";
 
-// 🧩 Corrige el mapa cuando se renderiza en flexbox
 function ForceResize() {
   const map = useMap();
   useEffect(() => {
@@ -88,7 +87,6 @@ export default function MapContainer({
         </FadeIn>
       )}
 
-      {/* El mapa se renderizará aquí por el componente padre */}
     </div>
   );
 }

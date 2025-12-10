@@ -171,10 +171,19 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
     }
   };
 
+  const getEscuelaNombre = (escuela) =>
+    escuela?.nombre ||
+    escuela?.["Nombre de la Unidad Económica"] ||
+    escuela?.NOMBRECT ||
+    escuela?.["Razón social"] ||
+    escuela?.cct ||
+    "";
+
   const handleSelectEscuela = (escuela) => {
-    setFormData(prev => ({
+    const nombreEscuela = getEscuelaNombre(escuela);
+    setFormData((prev) => ({
       ...prev,
-      escuelaServicio: escuela.NOMBRECT
+      escuelaServicio: nombreEscuela ?? "",
     }));
     setShowEscuelaSelector(false);
   };
@@ -572,36 +581,44 @@ export default function AlumnoModal({ isOpen, onClose, onSave, editingAlumno = n
                   </div>
                 ) : (
                   <div className="divide-y divide-gray-200">
-                    {escuelas.map((escuela) => (
-                      <button
-                        key={escuela._id}
-                        onClick={() => handleSelectEscuela(escuela)}
-                        className="w-full p-4 text-left hover:bg-gray-50 transition-colors duration-200"
-                      >
-                        <div className="flex items-start gap-3">
-                          <div className="p-2 bg-blue-100 rounded-lg">
-                            <School className="w-4 h-4 text-blue-600" />
-                          </div>
-                          <div className="flex-1">
-                            <h4 className="font-medium text-gray-900 text-sm">
-                              {escuela.NOMBRECT}
-                            </h4>
-                            <div className="flex items-center gap-4 mt-1 text-xs text-gray-500">
-                              <span className="flex items-center gap-1">
-                                <MapPin className="w-3 h-3" />
-                                {escuela.NOM_LOC}, {escuela.NOM_MUN}
-                              </span>
-                              <span>{escuela.NOM_ENT}</span>
-                              {escuela.CCT && (
-                                <span className="bg-gray-100 px-2 py-0.5 rounded text-xs font-mono">
-                                  CCT: {escuela.CCT}
+                    {escuelas.map((escuela) => {
+                      const nombre = getEscuelaNombre(escuela);
+                      const localidad = escuela.localidad || escuela["Localidad"] || escuela.NOM_LOC || "";
+                      const municipio = escuela.municipio || escuela["Municipio"] || escuela.NOM_MUN || "";
+                      const entidad = escuela.entidad || escuela["Entidad federativa"] || escuela.NOM_ENT || "";
+                      const cct = escuela.cct || escuela.CCT || escuela.CLAVE_CT || "";
+
+                      return (
+                        <button
+                          key={escuela._id}
+                          onClick={() => handleSelectEscuela(escuela)}
+                          className="w-full p-4 text-left hover:bg-gray-50 transition-colors duration-200"
+                        >
+                          <div className="flex items-start gap-3">
+                            <div className="p-2 bg-blue-100 rounded-lg">
+                              <School className="w-4 h-4 text-blue-600" />
+                            </div>
+                            <div className="flex-1">
+                              <h4 className="font-medium text-gray-900 text-sm">
+                                {nombre}
+                              </h4>
+                              <div className="flex items-center gap-4 mt-1 text-xs text-gray-500">
+                                <span className="flex items-center gap-1">
+                                  <MapPin className="w-3 h-3" />
+                                  {localidad}{localidad && municipio ? "," : ""} {municipio}
                                 </span>
-                              )}
+                                <span>{entidad}</span>
+                                {cct && (
+                                  <span className="bg-gray-100 px-2 py-0.5 rounded text-xs font-mono">
+                                    CCT: {cct}
+                                  </span>
+                                )}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </button>
-                    ))}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { login, register, logout, profile, updateProfile } from '../controllers/auth.controller.js';
+import { login, register, logout, profile, updateProfile, listUsers, updateUserAdmin, deleteUserAdmin } from '../controllers/auth.controller.js';
 import { authRequired } from '../middlewares/validateToken.js';
 import { isAdmin } from '../middlewares/isAdmin.js'; // 👈 IMPORTANTE
 
@@ -22,5 +22,8 @@ router.post('/logout', logout);
 
 router.get('/profile', authRequired, profile);
 router.put('/profile', authRequired, updateProfile);
+router.get('/users', authRequired, isAdmin, listUsers);
+router.put('/users/:id', authRequired, isAdmin, updateUserAdmin);
+router.delete('/users/:id', authRequired, isAdmin, deleteUserAdmin);
 
 export default router;

@@ -21,3 +21,20 @@ export async function GET(req) {
     return new Response("Error al conectar con el backend", { status: 500 });
   }
 }
+
+export async function POST(req) {
+  try {
+    const backendURL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
+    const body = await req.json();
+    const response = await fetch(`${backendURL}/api/escuelas`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await response.json();
+    return Response.json(data, { status: response.status });
+  } catch (err) {
+    console.error("Error al conectar con el backend:", err);
+    return new Response("Error al conectar con el backend", { status: 500 });
+  }
+}

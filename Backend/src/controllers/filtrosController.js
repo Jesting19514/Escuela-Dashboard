@@ -7,17 +7,22 @@ export const getFiltros = async (req, res) => {
     const db = mongoose.connection.db;
     const col = db.collection(process.env.MONGO_COLLECTION);
 
-    // 🔹 Obtener lista de estados únicos
+    // Estados: combina NOM_ENT y "Entidad federativa"
     if (tipo === "estados") {
-      const estados = await col.distinct("NOM_ENT", {});
-      return res.json({ estados: estados.sort() });
+      const estadosNomEnt = await col.distinct("NOM_ENT", {});
+      const estadosAlt = await col.distinct("Entidad federativa", {});
+      const estados = [...new Set([...estadosNomEnt, ...estadosAlt].filter(Boolean))].sort();
+      return res.json({ estados });
     }
 
-    // 🔹 Obtener municipios según estado
+    // Municipios por estado: combina NOM_MUN y "Municipio"
     if (tipo === "municipios") {
       if (!estado) return res.json({ municipios: [] });
-      const municipios = await col.distinct("NOM_MUN", { NOM_ENT: estado });
-      return res.json({ municipios: municipios.sort() });
+      const filtroEstado = { $or: [{ NOM_ENT: estado }, { "Entidad federativa": estado }] };
+      const municipiosNom = await col.distinct("NOM_MUN", filtroEstado);
+      const municipiosAlt = await col.distinct("Municipio", filtroEstado);
+      const municipios = [...new Set([...municipiosNom, ...municipiosAlt].filter(Boolean))].sort();
+      return res.json({ municipios });
     }
 
     return res.status(400).json({ error: "Parámetro 'tipo' inválido" });

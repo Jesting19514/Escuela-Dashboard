@@ -1,32 +1,15 @@
 "use client";
 
-import { School, MapPin, Home, Navigation, Building2, Globe } from "lucide-react";
+import { School, MapPin, Home, Navigation } from "lucide-react";
 import ScaleIn from "../animations/ScaleIn";
 import FadeIn from "../animations/FadeIn";
 
-const NIVELES = {
-  2: "Preescolar",
-  3: "Primaria",
-  4: "Secundaria",
-  7: "CAM",
-  8: "Educación Especial",
-};
-
-const MODALIDADES = {
-  1: "General",
-  2: "Secundaria Técnica",
-  3: "Telesecundaria",
-  4: "Secundaria para Trabajadores",
-  5: "Indígena",
-  6: "CONAFE",
-};
-
-export default function SchoolsList({ 
-  results, 
-  isLoading, 
-  selected, 
-  setSelected, 
-  data 
+export default function SchoolsList({
+  results,
+  isLoading,
+  selected,
+  setSelected,
+  data,
 }) {
   if (isLoading) {
     return (
@@ -80,7 +63,7 @@ export default function SchoolsList({
           .join(", ");
 
         return (
-          <ScaleIn key={escuela._id} delay={index * 100} duration={600} scale={0.9}>
+          <ScaleIn key={escuela._id || index} delay={index * 100} duration={600} scale={0.9}>
             <div
               onClick={() => setSelected(escuela)}
               className={`group border rounded-xl p-4 cursor-pointer transition-all duration-300 hover:shadow-xl ${
@@ -91,11 +74,13 @@ export default function SchoolsList({
             >
               <div className="flex items-start justify-between mb-3">
                 <h3 className="font-semibold text-sm text-gray-900 flex items-center gap-3 flex-1">
-                  <div className={`p-2 rounded-lg transition-all duration-300 ${
-                    selected?._id === escuela._id 
-                      ? "bg-green-600 text-white" 
-                      : "bg-gray-100 group-hover:bg-green-100"
-                  }`}>
+                  <div
+                    className={`p-2 rounded-lg transition-all duration-300 ${
+                      selected?._id === escuela._id
+                        ? "bg-green-600 text-white"
+                        : "bg-gray-100 group-hover:bg-green-100"
+                    }`}
+                  >
                     <School className="w-4 h-4" />
                   </div>
                   <span className="line-clamp-2">{escuela.NOMBRECT}</span>
@@ -105,17 +90,10 @@ export default function SchoolsList({
               <div className="space-y-3">
                 <p className="flex items-center gap-2 text-xs text-gray-600">
                   <MapPin className="w-3 h-3 text-gray-400 flex-shrink-0" />
-                  <span className="truncate">{escuela.NOM_LOC}, {escuela.NOM_MUN}, {escuela.NOM_ENT}</span>
+                  <span className="truncate">
+                    {escuela.NOM_LOC}, {escuela.NOM_MUN}, {escuela.NOM_ENT}
+                  </span>
                 </p>
-                
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">
-                    {NIVELES[escuela.NIVEL] ?? "—"}
-                  </span>
-                  <span className="px-2 py-1 bg-purple-100 text-purple-700 text-xs font-medium rounded-full">
-                    {MODALIDADES[escuela.MODALIDAD] ?? "—"}
-                  </span>
-                </div>
 
                 {direccion && (
                   <p className="flex items-start gap-2 text-xs text-gray-500">
@@ -123,7 +101,7 @@ export default function SchoolsList({
                     <span className="line-clamp-2">{direccion}</span>
                   </p>
                 )}
-                
+
                 {referencias && (
                   <p className="flex items-start gap-2 text-xs text-gray-500">
                     <Navigation className="w-3 h-3 flex-shrink-0 mt-0.5" />
@@ -138,5 +116,3 @@ export default function SchoolsList({
     </div>
   );
 }
-
-

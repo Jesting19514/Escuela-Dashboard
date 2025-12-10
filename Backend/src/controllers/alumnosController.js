@@ -14,7 +14,7 @@ export const getAlumnos = async (req, res) => {
       limit = 20,
     } = req.query;
 
-    // Construcción del filtro
+    // ConstrucciÃ³n del filtro
     const filtro = {};
 
     if (matricula) filtro.matricula = { $regex: matricula, $options: "i" };
@@ -23,7 +23,7 @@ export const getAlumnos = async (req, res) => {
     if (escuelaServicio) filtro.escuelaServicio = { $regex: escuelaServicio, $options: "i" };
     if (status) filtro.status = status;
     
-    // Búsqueda general
+    // BÃºsqueda general
     if (q) {
       filtro.$or = [
         { matricula: { $regex: q, $options: "i" } },
@@ -49,7 +49,7 @@ export const getAlumnos = async (req, res) => {
       results: alumnos,
     });
   } catch (error) {
-    console.error("❌ Error al obtener alumnos:", error);
+    console.error("â Error al obtener alumnos:", error);
     res.status(500).json({ message: "Error al obtener alumnos" });
   }
 };
@@ -65,7 +65,7 @@ export const getAlumnoById = async (req, res) => {
     
     res.json(alumno);
   } catch (error) {
-    console.error("❌ Error al obtener alumno:", error);
+    console.error("â Error al obtener alumno:", error);
     res.status(500).json({ message: "Error al obtener alumno" });
   }
 };
@@ -76,7 +76,7 @@ export const createAlumno = async (req, res) => {
     await alumno.save();
     res.status(201).json(alumno);
   } catch (error) {
-    console.error("❌ Error al crear alumno:", error);
+    console.error("â Error al crear alumno:", error);
     res.status(500).json({ message: "Error al crear alumno" });
   }
 };
@@ -92,7 +92,7 @@ export const updateAlumno = async (req, res) => {
     
     res.json(alumno);
   } catch (error) {
-    console.error("❌ Error al actualizar alumno:", error);
+    console.error("â Error al actualizar alumno:", error);
     res.status(500).json({ message: "Error al actualizar alumno" });
   }
 };
@@ -108,46 +108,106 @@ export const deleteAlumno = async (req, res) => {
     
     res.json({ message: "Alumno eliminado correctamente" });
   } catch (error) {
-    console.error("❌ Error al eliminar alumno:", error);
+    console.error("â Error al eliminar alumno:", error);
     res.status(500).json({ message: "Error al eliminar alumno" });
   }
 };
 
+// Adaptar y normalizar escuelas para el registro de alumnos
 export const getEscuelas = async (req, res) => {
   try {
     const { nombre, estado, municipio, ciudad, matricula } = req.query;
     
-    // Conexión directa a la colección de escuelas
     const db = mongoose.connection.db;
     const col = db.collection(process.env.MONGO_COLLECTION);
     
-    // Construcción del filtro
-    const filtro = {};
-    
-    if (nombre) filtro.NOMBRECT = { $regex: nombre, $options: "i" };
-    if (estado) filtro.NOM_ENT = { $regex: `^${estado}$`, $options: "i" };
-    if (municipio) filtro.NOM_MUN = { $regex: `^${municipio}$`, $options: "i" };
-    if (ciudad) filtro.NOM_LOC = { $regex: ciudad, $options: "i" };
-    if (matricula) filtro.CCT = { $regex: matricula, $options: "i" };
-    
-    // Obtener escuelas con proyección para solo nombre y ubicación
+    // Filtros compatibles con esquema nuevo
+    const filters = [];
+    const exactRegex = (value) => ({ $regex: `^${value}$`, $options: "i" });
+    const partialRegex = (value) => ({ $regex: value, $options: "i" });
+
+    if (nombre) {
+      filters.push({
+        $or: [
+          { NOMBRECT: partialRegex(nombre) },
+          { "Razón social": partialRegex(nombre) },
+          { "Nombre de la Unidad Económica": partialRegex(nombre) },
+        ],
+      });
+    }
+
+    if (estado) {
+      filters.push({
+        $or: [
+          { NOM_ENT: exactRegex(estado) },
+          { "Entidad federativa": exactRegex(estado) },
+        ],
+      });
+    }
+
+    if (municipio) {
+      filters.push({
+        $or: [
+          { NOM_MUN: exactRegex(municipio) },
+          { "Municipio": exactRegex(municipio) },
+        ],
+      });
+    }
+
+    if (ciudad) {
+      filters.push({
+        $or: [
+          { NOM_LOC: partialRegex(ciudad) },
+          { "Localidad": partialRegex(ciudad) },
+        ],
+      });
+    }
+
+    if (matricula) {
+      filters.push({
+        $or: [
+          { CCT: partialRegex(matricula) },
+          { CLAVE_CT: partialRegex(matricula) },
+        ],
+      });
+    }
+
+    const filtro = filters.length ? { $and: filters } : {};
+
+    // Proyección mínima para selector
     const escuelas = await col
       .find(filtro, {
         projection: {
           NOMBRECT: 1,
+          "Nombre de la Unidad Económica": 1,
+          "Razón social": 1,
           NOM_ENT: 1,
+          "Entidad federativa": 1,
           NOM_MUN: 1,
+          "Municipio": 1,
           NOM_LOC: 1,
+          "Localidad": 1,
           CCT: 1,
+          CLAVE_CT: 1,
           _id: 1
         }
       })
-      .limit(100) // Limitar resultados para performance
+      .limit(200)
       .toArray();
+
+    // Normalizar para el frontend
+    const normalized = escuelas.map((e) => ({
+      _id: e._id,
+      nombre: e["Nombre de la Unidad Económica"] || e.NOMBRECT || e["Razón social"] || "Escuela",
+      entidad: e["Entidad federativa"] || e.NOM_ENT,
+      municipio: e["Municipio"] || e.NOM_MUN,
+      localidad: e["Localidad"] || e.NOM_LOC,
+      cct: e.CCT || e.CLAVE_CT,
+    }));
     
-    res.json(escuelas);
+    res.json(normalized);
   } catch (error) {
-    console.error("❌ Error al obtener escuelas:", error);
+    console.error("â Error al obtener escuelas:", error);
     res.status(500).json({ message: "Error al obtener escuelas" });
   }
 };
@@ -160,7 +220,7 @@ export const getEstados = async (req, res) => {
     const estados = await col.distinct("NOM_ENT");
     res.json(estados.sort());
   } catch (error) {
-    console.error("❌ Error al obtener estados:", error);
+    console.error("â Error al obtener estados:", error);
     res.status(500).json({ message: "Error al obtener estados" });
   }
 };
@@ -175,7 +235,7 @@ export const getMunicipios = async (req, res) => {
     const municipios = await col.distinct("NOM_MUN", filtro);
     res.json(municipios.sort());
   } catch (error) {
-    console.error("❌ Error al obtener municipios:", error);
+    console.error("â Error al obtener municipios:", error);
     res.status(500).json({ message: "Error al obtener municipios" });
   }
 };
@@ -193,7 +253,7 @@ export const getCiudades = async (req, res) => {
     const ciudades = await col.distinct("NOM_LOC", filtro);
     res.json(ciudades.sort());
   } catch (error) {
-    console.error("❌ Error al obtener ciudades:", error);
+    console.error("â Error al obtener ciudades:", error);
     res.status(500).json({ message: "Error al obtener ciudades" });
   }
 };

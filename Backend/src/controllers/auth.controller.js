@@ -231,3 +231,77 @@ export const updateProfile = async (req, res) => {
             .json({ message: ["Error al actualizar el perfil del usuario"] });
     }
 };
+
+// Listar usuarios (solo admin)
+export const listUsers = async (_req, res) => {
+    try {
+        const users = await User.find({}, { password: 0 }).populate("role", "role");
+        const data = users.map((u) => {
+            const roleName = u.role?.role || (typeof u.role === "string" ? u.role : null);
+            const roleId = typeof u.role === "object" && u.role?._id ? u.role._id : u.role;
+            return {
+                _id: u._id,
+                username: u.username,
+                email: u.email,
+                role: roleName,
+                roleId,
+                createdAt: u.createdAt,
+            };
+        });
+        res.json({ results: data });
+    } catch (error) {
+        console.error("Error al listar usuarios:", error);
+        res.status(500).json({ message: "Error al listar usuarios" });
+    }
+};
+
+// Actualizar usuario (solo admin)
+export const updateUserAdmin = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { username, email, password, role } = req.body || {};
+
+        const user = await User.findById(id);
+        if (!user) return res.status(404).json({ message: "Usuario no encontrado" });
+
+        if (username) user.username = username;
+        if (email) user.email = email;
+
+        if (password) {
+            const hash = await bcryptjs.hash(password, 10);
+            user.password = hash;
+        }
+
+        if (role) {
+            const roleDoc =
+                (await Role.findOne({ role })) ||
+                (await Role.findById(role).catch(() => null));
+            if (!roleDoc) return res.status(400).json({ message: "Rol inválido" });
+            user.role = roleDoc._id;
+        }
+
+        await user.save();
+        res.json({
+            _id: user._id,
+            username: user.username,
+            email: user.email,
+            role: role || undefined,
+        });
+    } catch (error) {
+        console.error("Error al actualizar usuario:", error);
+        res.status(500).json({ message: "Error al actualizar usuario" });
+    }
+};
+
+// Eliminar usuario (solo admin)
+export const deleteUserAdmin = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const result = await User.deleteOne({ _id: id });
+        if (result.deletedCount === 0) return res.status(404).json({ message: "Usuario no encontrado" });
+        res.json({ message: "Usuario eliminado" });
+    } catch (error) {
+        console.error("Error al eliminar usuario:", error);
+        res.status(500).json({ message: "Error al eliminar usuario" });
+    }
+};
