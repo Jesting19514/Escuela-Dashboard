@@ -6,15 +6,15 @@ export default function AboutSection() {
   const highlights = [
     {
       icon: <Award className="w-6 h-6 text-blue-600" />,
-      text: "Más de 70 años de experiencia"
+      text: "Configurable según tu trayectoria institucional"
     },
     {
       icon: <GraduationCap className="w-6 h-6 text-blue-600" />,
-      text: "Formación integral de docentes"
+      text: "Adaptable a cualquier tipo de programa"
     },
     {
       icon: <Calendar className="w-6 h-6 text-blue-600" />,
-      text: "Programas actualizados"
+      text: "Información y módulos totalmente personalizables"
     }
   ];
 
@@ -26,9 +26,9 @@ export default function AboutSection() {
         </h2>
         
         <p className="text-gray-600 mb-8 max-w-3xl">
-          La Benemérita Escuela Normal Manuel Ávila Camacho es una institución 
-          educativa de prestigio que forma docentes de calidad para el estado 
-          de Zacatecas y el país.
+          Este espacio es una plantilla base para que puedas cargar y mostrar
+          la información oficial de tu propia institución sin datos de ejemplo
+          específicos.
         </p>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -48,5 +48,4 @@ export default function AboutSection() {
     </section>
   );
 }
-
 

@@ -43,8 +43,8 @@ export default function LoginForm() {
   return (
     <div className="space-y-6">
       <div className="mb-8 text-center">
-        <img src="/Login/LogoNormal.png" alt="Logo Normal" className="mx-auto h-32 mb-4" />
-        <h1 className="text-3xl font-bold text-gray-900">Sistema de Geolocalizacion</h1>
+        <img src="/Login/LogoNormal.png" alt="Logo de la institución" className="mx-auto h-32 mb-4" />
+        <h1 className="text-3xl font-bold text-gray-900">Sistema de Geolocalización</h1>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
