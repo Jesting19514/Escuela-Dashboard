@@ -10,7 +10,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 export default function Header({
   title = "Sistema de Gestión",
-  subtitle = "Benemérita Escuela Normal Manuel Ávila Camacho",
+  subtitle = "Personaliza este sistema con la información de tu institución",
 }) {
   const router = useRouter();
   const pathname = usePathname();

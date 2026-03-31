@@ -39,10 +39,10 @@ export default function PermisoTemplate({ alumno }) {
       {/* Encabezado */}
       <div className="text-center mb-12 pb-6 border-b-2 border-black">
         <h1 className="text-xl font-bold text-black mb-2 uppercase tracking-wide">
-          ESCUELA NORMAL BENEMÉRITA Y CENTENARIA
+          NOMBRE DE TU INSTITUCIÓN
         </h1>
         <h2 className="text-lg font-bold text-black mb-2 uppercase">
-          Manuel Ávila Camacho
+          ÁREA O UNIDAD ACADÉMICA
         </h2>
         <p className="text-sm text-black uppercase tracking-wide">
           Coordinación de Prácticas Profesionales
@@ -62,7 +62,7 @@ export default function PermisoTemplate({ alumno }) {
       {/* Texto introductorio */}
       <div className="mb-8">
         <p className="text-black text-justify leading-loose mb-4">
-          Por medio del presente documento, la <strong>Escuela Normal Benemérita y Centenaria "Manuel Ávila Camacho"</strong> certifica
+          Por medio del presente documento, la <strong>[Nombre de tu institución]</strong> certifica
           y autoriza que el(la) estudiante que se menciona a continuación ha sido asignado(a) para realizar su
           <strong> PRACTICA PROFESIONAL</strong> en la institución educativa que se indica, bajo los términos y condiciones
           establecidos por esta institución formadora de docentes.
@@ -161,7 +161,7 @@ export default function PermisoTemplate({ alumno }) {
       {/* Fecha y lugar */}
       <div className="mb-16 text-right">
         <p className="text-sm text-black font-semibold">
-          Zacatecas, Zacatecas a {fechaActual}
+          [Ciudad], [Estado] a {fechaActual}
         </p>
       </div>
 
@@ -174,7 +174,7 @@ export default function PermisoTemplate({ alumno }) {
                 Director(a)
               </p>
               <p className="text-xs text-black mt-1">
-                Escuela Normal Benemérita y Centenaria
+                [Nombre de tu institución]
               </p>
             </div>
           </div>
@@ -184,7 +184,7 @@ export default function PermisoTemplate({ alumno }) {
                 Coordinador(a) de Prácticas
               </p>
               <p className="text-xs text-black mt-1">
-                Escuela Normal Benemérita y Centenaria
+                [Nombre de tu institución]
               </p>
             </div>
           </div>

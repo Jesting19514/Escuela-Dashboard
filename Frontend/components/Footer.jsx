@@ -10,15 +10,15 @@ export default function Footer() {
           {/* 🔹 Información de la Escuela */}
           <div className="col-span-1 md:col-span-2">
             <h3 className="text-lg font-semibold mb-4 text-white">
-              Benemérita Escuela Normal Manuel Ávila Camacho
+              Nombre de tu institución
             </h3>
             <p className="text-gray-300 text-sm mb-4 leading-relaxed">
-              Institución educativa comprometida con la formación de docentes de calidad 
-              para el estado de Zacatecas y el país.
+              Este sistema está listo para personalizarse con la descripción, misión y
+              objetivos de tu institución.
             </p>
             <div className="flex items-center gap-2 text-sm text-gray-300">
               <Heart className="w-4 h-4 text-red-400" />
-              <span>Formando educadores desde 1950</span>
+              <span>Personalizable para cualquier organización</span>
             </div>
           </div>
 
@@ -28,17 +28,17 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-sm text-gray-300">
                 <Mail className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                <span>contacto@normalzacatecas.edu.mx</span>
+                <span>contacto@tuinstitucion.edu</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-300">
                 <Phone className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                <span>(492) 922-1234</span>
+                <span>(000) 000-0000</span>
               </div>
               <div className="flex items-start gap-3 text-sm text-gray-300">
                 <MapPin className="w-4 h-4 text-gray-400 flex-shrink-0 mt-0.5" />
                 <span>
-                  Av. Universidad 1000<br />
-                  Col. Centro, Zacatecas, Zac.
+                  Calle principal #123<br />
+                  Ciudad, Estado, País
                 </span>
               </div>
             </div>
@@ -60,14 +60,14 @@ export default function Footer() {
                 className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors duration-200"
               >
                 <ExternalLink className="w-3 h-3" />
-                SEP
+                Organización 1
               </a>
               <a 
                 href="#" 
                 className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors duration-200"
               >
                 <ExternalLink className="w-3 h-3" />
-                Gobierno de Zacatecas
+                Organización 2
               </a>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function Footer() {
         <div className="border-t border-gray-700 mt-8 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-sm text-gray-400">
-              ©  Benemérita Escuela Normal Manuel Ávila Camacho. Todos los derechos reservados.
+              © Nombre de tu institución. Todos los derechos reservados.
             </div>
             <div className="text-sm text-gray-400">
               Sistema de Gestión de Alumnos v1.0
@@ -88,4 +88,3 @@ export default function Footer() {
     </footer>
   );
 }
-

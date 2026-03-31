@@ -35,7 +35,7 @@ export default function HeroSection() {
             Sistema de Gestión de Residencias
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Escuela Normal Benemérita y Centenaria Manuel Ávila Camacho
+            Plataforma base para personalizar con la identidad de tu institución
           </p>
         </div>
 
@@ -62,5 +62,4 @@ export default function HeroSection() {
     </section>
   );
 }
-
 
